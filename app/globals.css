@@ -7,7 +7,9 @@ body { margin: 0; background: var(--bg); color: var(--ink);
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 header { background: var(--card); border-bottom: 1px solid var(--line); }
 header nav { max-width: 1000px; margin: 0 auto; padding: 14px 20px; display: flex; gap: 20px; align-items: center; }
-header .brand { font-weight: 700; color: var(--accent); margin-right: auto; }
+header .brand { font-weight: 700; color: var(--accent); margin-right: auto; display: flex; align-items: center; gap: 10px; }
+header .brand:hover { text-decoration: none; }
+header .brand img { border-radius: 50%; }
 a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
 main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
 h1 { font-size: 24px; margin: 0 0 16px; } h2 { font-size: 17px; margin: 0 0 12px; }
