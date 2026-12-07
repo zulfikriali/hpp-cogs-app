@@ -42,3 +42,7 @@ td.actions { white-space: nowrap; }
 td.actions button { margin-right: 6px; }
 td select { min-width: 84px; }
 td.r { white-space: nowrap; }
+.pname { font-weight: 600; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--accent); }
+.icon-btn:hover { background: var(--accent); color: #fff; text-decoration: none; }
