@@ -34,7 +34,7 @@ export default async function Ingredients({
       </div>
 
       <div className="card">
-        <h2>Daftar bahan ({items.length})</h2>
+        <h2>Daftar Bahan Baku ({items.length})</h2>
         {items.length === 0 ? <p className="muted">Belum ada bahan.</p> : (
           <table>
             <thead><tr><th>Edit</th><th className="r">Harga / satuan</th><th></th></tr></thead>
