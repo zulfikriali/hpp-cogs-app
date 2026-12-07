@@ -24,7 +24,7 @@ export default async function Home() {
             <thead>
               <tr>
                 <th>Produk</th><th className="r">HPP / unit</th><th className="r">Harga jual</th>
-                <th className="r">Laba / unit</th><th className="r">Margin</th><th></th>
+                <th className="r">Laba / unit</th><th className="r">Margin</th><th className="r">Preview</th>
               </tr>
             </thead>
             <tbody>
