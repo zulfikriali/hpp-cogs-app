@@ -11,7 +11,7 @@ export default async function Home() {
     <>
       <div className="row">
         <h1>Produk &amp; HPP</h1>
-        <Link className="btn" href="/products/new">+ Produk baru</Link>
+        <Link className="btn" href="/products/new">+ Produk Baru</Link>
       </div>
       <div className="card">
         {products.length === 0 ? (
@@ -24,7 +24,7 @@ export default async function Home() {
             <thead>
               <tr>
                 <th>Produk</th><th className="r">HPP / unit</th><th className="r">Harga jual</th>
-                <th className="r">Laba / unit</th><th className="r">Margin</th>
+                <th className="r">Laba / unit</th><th className="r">Margin</th><th className="r">Preview</th>
               </tr>
             </thead>
             <tbody>
@@ -32,13 +32,21 @@ export default async function Home() {
                 const c = computeCogs(p, recipes.get(p.id) ?? []);
                 return (
                   <tr key={p.id}>
-                    <td><Link href={`/products/${p.id}`}>{p.name}</Link>
+                    <td><span className="pname">{p.name}</span>
                       <div className="muted">{num(p.yield_qty)} {p.yield_unit}/batch</div></td>
                     <td className="r">{rupiah(c.hpp)}</td>
                     <td className="r">{rupiah(p.selling_price)}</td>
                     <td className={`r ${c.profit < 0 ? "bad" : "good"}`}>{rupiah(c.profit)}</td>
                     <td className={`r ${c.margin < 0 ? "bad" : ""}`}>
                       {p.selling_price > 0 ? num(c.margin, 1) + "%" : "-"}</td>
+                    <td className="r">
+                      <Link href={`/products/${p.id}`} className="icon-btn" title="Lihat produk" aria-label={`Lihat ${p.name}`}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </Link>
+                    </td>
                   </tr>
                 );
               })}
