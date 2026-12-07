@@ -22,19 +22,19 @@ export default async function Ingredients({
       {error && <div className="err">{ERRORS[error] ?? "Terjadi kesalahan."}</div>}
 
       <div className="card">
-        <h2>Tambah bahan</h2>
+        <h2>Tambah Bahan Baku</h2>
         <form action={saveIngredient} className="form-row">
-          <div><label>Nama</label><input name="name" placeholder="Tepung terigu" required /></div>
-          <div><label>Satuan</label><input name="unit" placeholder="gram" required /></div>
-          <div><label>Isi per kemasan</label><input name="pack_size" type="number" step="any" min="0.001" placeholder="1000" required /></div>
-          <div><label>Harga kemasan (Rp)</label><input name="pack_price" type="number" step="any" min="0" placeholder="14000" required /></div>
+          <div><label>Nama</label><input name="name" required /></div>
+          <div><label>Satuan</label><input name="unit" required /></div>
+          <div><label>Isi per kemasan</label><input name="pack_size" type="number" step="any" min="0.001" required /></div>
+          <div><label>Harga kemasan (Rp)</label><input name="pack_price" type="number" step="any" min="0" required /></div>
           <button>Tambah</button>
         </form>
         <p className="muted">Contoh: tepung 1 kg = isi 1000 gram, harga Rp14.000 → Rp14/gram.</p>
       </div>
 
       <div className="card">
-        <h2>Daftar bahan ({items.length})</h2>
+        <h2>Daftar Bahan Baku ({items.length})</h2>
         {items.length === 0 ? <p className="muted">Belum ada bahan.</p> : (
           <table>
             <thead><tr><th>Edit</th><th className="r">Harga / satuan</th><th></th></tr></thead>
