@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import "./globals.css";
 
@@ -13,7 +14,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header>
           <nav>
-            <span className="brand">🍰 SENDOK GARPU</span>
+            <Link href="/" className="brand">
+              <Image src="/logo.png" alt="Logo Sendok Garpu Cake" width={40} height={40} priority />
+              <span>SENDOK GARPU</span>
+            </Link>
             <Link href="/">Produk</Link>
             <Link href="/ingredients">Bahan Baku</Link>
           </nav>
