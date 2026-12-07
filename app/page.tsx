@@ -11,7 +11,7 @@ export default async function Home() {
     <>
       <div className="row">
         <h1>Produk &amp; HPP</h1>
-        <Link className="btn" href="/products/new">+ Produk baru</Link>
+        <Link className="btn" href="/products/new">+ Produk Baru</Link>
       </div>
       <div className="card">
         {products.length === 0 ? (
