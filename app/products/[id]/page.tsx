@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             <div><label>Harga jual / unit (Rp)</label><input name="selling_price" type="number" step="any" min="0" defaultValue={product.selling_price} /></div>
             <div><label>Target margin (%)</label><input name="target_margin" type="number" step="any" min="0" max="99" defaultValue={product.target_margin} /></div>
           </div>
-          <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan.</p>
+          <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan. Bingung mengisi tenaga kerja dan overhead? Pakai <a href="/kalkulator">Kalkulator Biaya</a>.</p>
           <button>Simpan</button>
         </form>
         <form action={deleteProduct} style={{ marginTop: 12 }}>
