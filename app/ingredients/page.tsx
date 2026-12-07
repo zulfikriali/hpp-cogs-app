@@ -1,5 +1,5 @@
 import { listIngredients } from "@/lib/data";
-import { unitCost, rupiah, num } from "@/lib/cogs";
+import { unitCost, rupiahDetail } from "@/lib/cogs";
 import { UNITS } from "@/lib/units";
 import { saveIngredient, deleteIngredient } from "../actions";
 
@@ -67,8 +67,7 @@ export default async function Ingredients({
                     </td>
                     <td><input form={f} name="pack_size" type="number" step="any" min="0.001" defaultValue={i.pack_size} required /></td>
                     <td><input form={f} name="pack_price" type="number" step="any" min="0" defaultValue={i.pack_price} required /></td>
-                    <td className="r">{rupiah(unitCost(i))}/{i.unit}
-                      <div className="muted">{num(unitCost(i), 2)}</div></td>
+                    <td className="r">{rupiahDetail(unitCost(i))}/{i.unit}</td>
                     <td className="actions">
                       <button form={f} className="ghost">Simpan</button>
                       <button form={`del-${i.id}`} className="danger">Hapus</button>

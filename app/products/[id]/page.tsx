@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getProduct, getRecipe, listIngredients } from "@/lib/data";
-import { computeCogs, rupiah, num } from "@/lib/cogs";
+import { computeCogs, rupiah, rupiahDetail, num } from "@/lib/cogs";
 import { updateProduct, deleteProduct, addRecipeItem, removeRecipeItem } from "../../actions";
 
 export const dynamic = "force-dynamic";
@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               <tr key={l.id}>
                 <td>{l.name}</td>
                 <td className="r">{num(l.qty, 3)} {l.unit}</td>
-                <td className="r">{rupiah(l.unit_cost)}</td>
+                <td className="r">{rupiahDetail(l.unit_cost)}</td>
                 <td className="r">{rupiah(l.line_cost)}</td>
                 <td className="r">
                   <form action={removeRecipeItem} className="inline">
