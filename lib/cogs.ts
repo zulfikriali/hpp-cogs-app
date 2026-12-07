@@ -60,3 +60,7 @@ export const rupiah = (n: number) =>
 
 export const num = (n: number, d = 2) =>
   n.toLocaleString("id-ID", { maximumFractionDigits: d });
+
+// Untuk harga per satuan bahan: tampilkan desimal (mis. Rp 12,5) agar tidak menyesatkan.
+export const rupiahDetail = (n: number) =>
+  "Rp " + n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
