@@ -46,7 +46,7 @@ export default async function Ingredients({
             <thead>
               <tr>
                 <th>Nama</th><th>Satuan</th><th>Isi per kemasan</th><th>Harga kemasan (Rp)</th>
-                <th className="r">Harga / satuan</th><th className="c">Aksi</th>
+                <th className="r pr">Harga / satuan</th><th className="c">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -67,7 +67,7 @@ export default async function Ingredients({
                     </td>
                     <td><input form={f} name="pack_size" type="number" step="any" min="0.001" defaultValue={i.pack_size} required /></td>
                     <td><input form={f} name="pack_price" type="number" step="any" min="0" defaultValue={i.pack_price} required /></td>
-                    <td className="r">{rupiahDetail(unitCost(i))}/{i.unit}</td>
+                    <td className="r pr">{rupiahDetail(unitCost(i))}/{i.unit}</td>
                     <td className="actions">
                       <button form={f} className="ghost">Simpan</button>
                       <button form={`del-${i.id}`} className="danger">Hapus</button>
