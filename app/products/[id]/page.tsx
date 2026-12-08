@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getProduct, getRecipe, listIngredients } from "@/lib/data";
 import { computeCogs, rupiah, rupiahDetail, num } from "@/lib/cogs";
+import { YIELD_UNITS } from "@/lib/units";
 import { updateProduct, deleteProduct, addRecipeItem, removeRecipeItem } from "../../actions";
 
 export const dynamic = "force-dynamic";
@@ -80,7 +81,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <div className="grid">
             <div><label>Nama</label><input name="name" defaultValue={product.name} required /></div>
             <div><label>Hasil per batch</label><input name="yield_qty" type="number" step="any" min="0.001" defaultValue={product.yield_qty} required /></div>
-            <div><label>Satuan hasil</label><input name="yield_unit" defaultValue={product.yield_unit} required /></div>
+            <div><label>Satuan hasil</label>
+              <select name="yield_unit" defaultValue={product.yield_unit} required>
+                {(YIELD_UNITS.includes(product.yield_unit) ? YIELD_UNITS : [product.yield_unit, ...YIELD_UNITS]).map((u) => (
+                  <option key={u} value={u}>{u}</option>
+                ))}
+              </select></div>
             <div><label>Tenaga kerja / batch (Rp)</label><input name="labor_cost" type="number" step="any" min="0" defaultValue={product.labor_cost} /></div>
             <div><label>Overhead / batch (Rp) <span title="gas, listrik, dll">ⓘ</span></label><input name="overhead_cost" type="number" step="any" min="0" defaultValue={product.overhead_cost} /></div>
             <div><label>Kemasan / unit (Rp)</label><input name="packaging_cost" type="number" step="any" min="0" defaultValue={product.packaging_cost} /></div>
