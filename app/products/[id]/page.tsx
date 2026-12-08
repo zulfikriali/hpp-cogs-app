@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
       <div className="card">
         <h2>Biaya lain &amp; harga jual</h2>
-        <form action={updateProduct}>
+        <form id="edit-product" action={updateProduct}>
           <input type="hidden" name="id" value={id} />
           <div className="grid">
             <div><label>Nama</label><input name="name" defaultValue={product.name} required /></div>
@@ -87,12 +87,14 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             <div><label>Target margin (%)</label><input name="target_margin" type="number" step="any" min="0" max="99" defaultValue={product.target_margin} /></div>
           </div>
           <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan. Bingung mengisi tenaga kerja dan overhead? Pakai <a href="/kalkulator">Kalkulator Biaya</a>.</p>
-          <button>Simpan</button>
         </form>
-        <form action={deleteProduct} style={{ marginTop: 12 }}>
+        <form id="delete-product" action={deleteProduct}>
           <input type="hidden" name="id" value={id} />
-          <button className="danger">Hapus produk</button>
         </form>
+        <div className="btn-row">
+          <button form="edit-product">Simpan</button>
+          <button form="delete-product" className="danger">Hapus produk</button>
+        </div>
       </div>
     </>
   );
