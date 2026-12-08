@@ -26,12 +26,12 @@ export default async function Ingredients({
         <h2>Tambah Bahan Baku</h2>
         <form action={saveIngredient} className="form-row">
           <div><label>Nama</label><input name="name" required /></div>
+          <div><label>Isi per kemasan</label><input name="pack_size" type="number" step="any" min="0.001" required /></div>
           <div><label>Satuan</label>
             <select name="unit" required defaultValue="">
               <option value="" disabled>Pilih</option>
               {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
             </select></div>
-          <div><label>Isi per kemasan</label><input name="pack_size" type="number" step="any" min="0.001" required /></div>
           <div><label>Harga kemasan (Rp)</label><input name="pack_price" type="number" step="any" min="0" required /></div>
           <button>Tambah</button>
         </form>
@@ -45,7 +45,7 @@ export default async function Ingredients({
           <table>
             <thead>
               <tr>
-                <th>Nama</th><th>Satuan</th><th>Isi per kemasan</th><th>Harga kemasan (Rp)</th>
+                <th>Nama</th><th>Isi per kemasan</th><th>Satuan</th><th>Harga kemasan (Rp)</th>
                 <th className="r pr">Harga / satuan</th><th className="c">Aksi</th>
               </tr>
             </thead>
@@ -60,12 +60,12 @@ export default async function Ingredients({
                       <form id={`del-${i.id}`} action={deleteIngredient}><input type="hidden" name="id" value={i.id} /></form>
                       <input form={f} name="name" defaultValue={i.name} required />
                     </td>
+                    <td><input form={f} name="pack_size" type="number" step="any" min="0.001" defaultValue={i.pack_size} required /></td>
                     <td>
                       <select form={f} name="unit" defaultValue={i.unit} required>
                         {units.map((u) => <option key={u} value={u}>{u}</option>)}
                       </select>
                     </td>
-                    <td><input form={f} name="pack_size" type="number" step="any" min="0.001" defaultValue={i.pack_size} required /></td>
                     <td><input form={f} name="pack_price" type="number" step="any" min="0" defaultValue={i.pack_price} required /></td>
                     <td className="r pr">{rupiahDetail(unitCost(i))}/{i.unit}</td>
                     <td className="actions">
