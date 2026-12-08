@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             <div><label>Target margin (%)</label><input name="target_margin" type="number" step="any" min="0" max="99" defaultValue={product.target_margin} /></div>
           </div>
           <p className="muted">Harga jual boleh dikosongkan (0): lihat <b>Harga jual saran</b> di atas. Isi hanya untuk membandingkan dengan harga yang sudah Anda pakai.</p>
-          <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan. Bingung mengisi tenaga kerja dan overhead? Pakai <a href="/kalkulator">Kalkulator Biaya</a>.</p>
+          <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan. Bingung mengisi tenaga kerja dan overhead? Pakai <a href="/kalkulator">Kalkulator Biaya</a> atau baca <a href="/panduan">Panduan Pengguna</a>.</p>
         </form>
         <form id="delete-product" action={deleteProduct}>
           <input type="hidden" name="id" value={id} />

@@ -36,6 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/">Produk</Link>
               <Link href="/ingredients">Bahan Baku</Link>
               <Link href="/kalkulator">Kalkulator Biaya</Link>
+              <Link href="/panduan">Panduan Pengguna</Link>
               <ThemeToggle />
               <form action={logout} className="inline"><button className="ghost">Keluar</button></form>
             </nav>
