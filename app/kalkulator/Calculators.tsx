@@ -91,6 +91,7 @@ function Labor() {
 
 // ---------------- Overhead ----------------
 type Row = { id: number; name: string; amount: string };
+type Device = { id: number; watt: string; minutes: string; rate: string };
 
 function Overhead() {
   // Gas
@@ -98,9 +99,10 @@ function Overhead() {
   const [gasHours, setGasHours] = useState("");
   const [ovenHours, setOvenHours] = useState("");
   // Listrik
-  const [watt, setWatt] = useState("");
-  const [elecHours, setElecHours] = useState("");
-  const [kwhRate, setKwhRate] = useState("1500");
+  const [devices, setDevices] = useState<Device[]>([
+    { id: 1, watt: "", minutes: "", rate: "1500" },
+    { id: 2, watt: "", minutes: "", rate: "1500" },
+  ]);
   // Bulanan
   const [rows, setRows] = useState<Row[]>([
     { id: 1, name: "Sewa tempat", amount: "" },
@@ -112,10 +114,14 @@ function Overhead() {
   const [yieldQty, setYieldQty] = useState("");
 
   const gas = n(gasHours) > 0 ? (n(gasPrice) / n(gasHours)) * n(ovenHours) : 0;
-  const electric = (n(watt) / 1000) * n(elecHours) * n(kwhRate);
+  const deviceCost = (d: Device) => (n(d.watt) / 1000) * (n(d.minutes) / 60) * n(d.rate);
+  const electric = devices.reduce((sum, d) => sum + deviceCost(d), 0);
   const monthly = rows.reduce((s, r) => s + n(r.amount), 0);
   const monthlyPerBatch = n(batches) > 0 ? monthly / n(batches) : 0;
   const total = gas + electric + monthlyPerBatch;
+
+  const setDevice = (id: number, patch: Partial<Device>) =>
+    setDevices((ds) => ds.map((d) => (d.id === id ? { ...d, ...patch } : d)));
 
   const setRow = (id: number, patch: Partial<Row>) =>
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -134,11 +140,24 @@ function Overhead() {
       <p className="formula muted">Gas per batch: {rupiah(gas)}</p>
 
       <h3>2. Listrik (mixer, oven listrik, dll)</h3>
-      <div className="grid calc-grid">
-        <Field label="Daya alat" suffix="watt" value={watt} onChange={setWatt} />
-        <Field label="Dipakai per batch" suffix="jam" value={elecHours} onChange={setElecHours} />
-        <Field label="Tarif listrik per kWh" suffix="Rp" value={kwhRate} onChange={setKwhRate} />
-      </div>
+      {devices.map((d, i) => (
+        <div className="device" key={d.id}>
+          <div className="device-head">
+            <b>Alat {i + 1}</b>
+            <span className="muted small">{rupiah(deviceCost(d))}</span>
+            {devices.length > 1 && (
+              <button type="button" className="danger" aria-label={`Hapus alat ${i + 1}`}
+                onClick={() => setDevices((ds) => ds.filter((x) => x.id !== d.id))}>×</button>
+            )}
+          </div>
+          <div className="grid calc-grid">
+            <Field label="Daya alat" suffix="watt" value={d.watt} onChange={(v) => setDevice(d.id, { watt: v })} />
+            <Field label="Dipakai per batch" suffix="menit" value={d.minutes} onChange={(v) => setDevice(d.id, { minutes: v })} />
+            <Field label="Tarif listrik per kWh" suffix="Rp" value={d.rate} onChange={(v) => setDevice(d.id, { rate: v })} />
+          </div>
+        </div>
+      ))}
+      <button type="button" className="ghost" onClick={() => setDevices((ds) => [...ds, { id: Date.now(), watt: "", minutes: "", rate: ds[ds.length - 1]?.rate ?? "1500" }])}>+ Tambah alat</button>
       <p className="formula muted">Listrik per batch: {rupiah(electric)}</p>
 
       <h3>3. Biaya bulanan (dibagi ke semua batch)</h3>

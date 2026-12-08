@@ -117,11 +117,11 @@ export default function Panduan() {
       <section className="card" id="overhead">
         <h2>5. Overhead per batch</h2>
         <p>Biaya produksi selain bahan baku dan tenaga kerja: gas, listrik, air, sewa, penyusutan alat, dan sejenisnya.</p>
-        <Rumus>gas per batch = (harga tabung ÷ lama tabung habis dalam jam) × jam oven menyala<br />listrik per batch = (watt ÷ 1.000) × jam pakai × tarif per kWh<br />biaya bulanan per batch = total biaya bulanan ÷ jumlah batch sebulan<br />overhead per batch = gas + listrik + biaya bulanan per batch</Rumus>
+        <Rumus>gas per batch = (harga tabung ÷ lama tabung habis dalam jam) × jam oven menyala<br />listrik per alat = (watt ÷ 1.000) × (menit pakai ÷ 60) × tarif per kWh<br />listrik per batch = jumlah listrik semua alat<br />biaya bulanan per batch = total biaya bulanan ÷ jumlah batch sebulan<br />overhead per batch = gas + listrik + biaya bulanan per batch</Rumus>
         <Contoh>
           <ul>
             <li>Gas: tabung Rp25.000 habis dalam 15 jam, oven menyala 1 jam, jadi <b>Rp1.667</b>.</li>
-            <li>Listrik: mixer 300 watt × 0,5 jam × Rp1.500 per kWh = <b>Rp225</b>.</li>
+            <li>Listrik: mixer 300 watt dipakai 30 menit = 0,15 kWh × Rp1.500 = <b>Rp225</b>. Alat lain (misalnya oven listrik) dihitung dengan cara yang sama, lalu dijumlahkan.</li>
             <li>Bulanan: sewa 500.000 + air 50.000 + penyusutan alat 83.000 + lain-lain 40.000 = 673.000. Dibagi 60 batch = <b>Rp11.217</b>.</li>
             <li>Overhead per batch = 1.667 + 225 + 11.217 ≈ <b>Rp13.108</b> (selisih Rp1 karena pembulatan).</li>
           </ul>
