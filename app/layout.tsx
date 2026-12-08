@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Pacifico } from "next/font/google";
 import "./globals.css";
 import { isLoggedIn } from "@/lib/session";
 import { logout } from "./login/actions";
 import ThemeToggle from "./ThemeToggle";
+
+const brandFont = Pacifico({ weight: "400", subsets: ["latin"], variable: "--font-brand", display: "swap" });
 
 export const metadata: Metadata = {
   title: "SENDOK GARPU - Kalkulator HPP",
@@ -14,7 +17,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const authed = await isLoggedIn();
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" className={brandFont.variable} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
