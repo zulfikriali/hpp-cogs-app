@@ -17,7 +17,7 @@ export default async function LoginPage({
     <div className="login">
       <div className="card">
         <Image src="/logo.png" alt="Logo Sendok Garpu Cake" width={96} height={96} priority />
-        <h1>Masuk</h1>
+        <h1 className="sr-only">Masuk</h1>
         {!configured && (
           <div className="err">
             Login belum dikonfigurasi. Atur <code>ADMIN_USERNAME</code> dan{" "}

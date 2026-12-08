@@ -64,3 +64,5 @@ header nav { flex-wrap: wrap; }
 .login form { text-align: left; display: grid; gap: 12px; margin-top: 12px; }
 .login code { font-size: 12px; }
 header nav button { padding: 5px 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.login { margin-top: 8vh; }
