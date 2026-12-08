@@ -22,10 +22,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <div className="stat"><span>Total HPP / batch</span><b>{rupiah(c.batchCost)}</b></div>
         <div className="stat"><span>HPP / {product.yield_unit}</span><b>{rupiah(c.hpp)}</b></div>
         <div className="stat"><span>Laba / {product.yield_unit}</span>
-          <b className={c.profit < 0 ? "bad" : "good"}>{rupiah(c.profit)}</b></div>
+          <b className={product.selling_price <= 0 ? "" : c.profit < 0 ? "bad" : "good"}>
+            {product.selling_price > 0 ? rupiah(c.profit) : "-"}</b></div>
         <div className="stat"><span>Margin · Markup</span>
           <b>{product.selling_price > 0 ? `${num(c.margin, 1)}% · ${num(c.markup, 1)}%` : "-"}</b></div>
-        <div className="stat"><span>Harga jual saran ({num(product.target_margin, 0)}% margin)</span>
+        <div className="stat hl"><span>Harga jual saran ({num(product.target_margin, 0)}% margin)</span>
           <b>{rupiah(c.suggestedPrice)}</b></div>
       </div>
 
@@ -83,9 +84,10 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             <div><label>Tenaga kerja / batch (Rp)</label><input name="labor_cost" type="number" step="any" min="0" defaultValue={product.labor_cost} /></div>
             <div><label>Overhead / batch (Rp) <span title="gas, listrik, dll">ⓘ</span></label><input name="overhead_cost" type="number" step="any" min="0" defaultValue={product.overhead_cost} /></div>
             <div><label>Kemasan / unit (Rp)</label><input name="packaging_cost" type="number" step="any" min="0" defaultValue={product.packaging_cost} /></div>
-            <div><label>Harga jual / unit (Rp)</label><input name="selling_price" type="number" step="any" min="0" defaultValue={product.selling_price} /></div>
+            <div><label>Harga jual / unit (Rp) · opsional</label><input name="selling_price" type="number" step="any" min="0" defaultValue={product.selling_price} /></div>
             <div><label>Target margin (%)</label><input name="target_margin" type="number" step="any" min="0" max="99" defaultValue={product.target_margin} /></div>
           </div>
+          <p className="muted">Harga jual boleh dikosongkan (0): lihat <b>Harga jual saran</b> di atas. Isi hanya untuk membandingkan dengan harga yang sudah Anda pakai.</p>
           <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan. Bingung mengisi tenaga kerja dan overhead? Pakai <a href="/kalkulator">Kalkulator Biaya</a>.</p>
         </form>
         <form id="delete-product" action={deleteProduct}>
