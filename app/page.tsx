@@ -23,7 +23,7 @@ export default async function Home() {
           <table>
             <thead>
               <tr>
-                <th>Produk</th><th className="r">HPP / unit</th><th className="r">Harga jual</th>
+                <th>Produk</th><th className="r">HPP / unit</th><th className="r">Harga saran</th><th className="r">Harga jual (opsional)</th>
                 <th className="r">Laba / unit</th><th className="r">Margin</th><th className="r">Preview</th>
               </tr>
             </thead>
@@ -35,8 +35,11 @@ export default async function Home() {
                     <td><span className="pname">{p.name}</span>
                       <div className="muted">{num(p.yield_qty)} {p.yield_unit}/batch</div></td>
                     <td className="r">{rupiah(c.hpp)}</td>
-                    <td className="r">{rupiah(p.selling_price)}</td>
-                    <td className={`r ${c.profit < 0 ? "bad" : "good"}`}>{rupiah(c.profit)}</td>
+                    <td className="r"><b>{rupiah(c.suggestedPrice)}</b>
+                      <div className="muted small">margin {num(p.target_margin, 0)}%</div></td>
+                    <td className="r">{p.selling_price > 0 ? rupiah(p.selling_price) : "-"}</td>
+                    <td className={`r ${p.selling_price <= 0 ? "" : c.profit < 0 ? "bad" : "good"}`}>
+                      {p.selling_price > 0 ? rupiah(c.profit) : "-"}</td>
                     <td className={`r ${c.margin < 0 ? "bad" : ""}`}>
                       {p.selling_price > 0 ? num(c.margin, 1) + "%" : "-"}</td>
                     <td className="r">
