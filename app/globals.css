@@ -86,3 +86,22 @@ th.pr, td.pr { padding-right: 28px; }
 .btn-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 .stat.hl { border-color: var(--accent); background: var(--soft); }
 .stat.hl b { color: var(--accent); }
+html { scroll-behavior: smooth; }
+.guide section, .guide h1 { scroll-margin-top: 16px; }
+.guide .card h2 { font-size: 18px; margin-bottom: 10px; }
+.guide h3 { font-size: 15px; margin: 16px 0 4px; }
+.guide p, .guide li { line-height: 1.65; }
+.guide ol, .guide ul { padding-left: 22px; }
+.guide table { margin: 12px 0; }
+.toc ol { columns: 2; column-gap: 32px; margin: 0; }
+.toc li { margin-bottom: 6px; break-inside: avoid; }
+@media (max-width: 700px) { .toc ol { columns: 1; } }
+.rumus { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-weight: 600; line-height: 1.8; overflow-x: auto; }
+.contoh { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.contoh > b { display: block; color: var(--accent); margin-bottom: 2px; }
+.contoh p { margin: 4px 0; } .contoh ul { margin: 4px 0; }
+.tip { background: var(--soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.guide code { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 13px; }
+.to-top { display: inline-block; margin-top: 6px; }
+.guide .scroll table { min-width: 0; }
