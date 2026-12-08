@@ -28,5 +28,16 @@ Tabel dibuat otomatis saat aplikasi pertama kali mengakses database
    mis. `POSTGRES_URL`, tambahkan `DATABASE_URL` dengan nilai yang sama).
 3. Deploy. Tidak perlu langkah migrasi terpisah.
 
-> Aplikasi ini belum memiliki login — siapa pun yang punya URL bisa mengubah data.
-> Aktifkan Vercel Deployment Protection atau tambah autentikasi sebelum dipakai publik.
+## Login
+Semua halaman membutuhkan login. Kredensial **tidak** disimpan di kode (repo ini publik);
+atur lewat environment variable di Vercel (**Settings → Environment Variables**, centang
+Production dan Preview), lalu **Redeploy**:
+
+| Variabel | Keterangan |
+| --- | --- |
+| `ADMIN_USERNAME` | Username admin (wajib) |
+| `ADMIN_PASSWORD` | Password admin (wajib; gunakan yang panjang dan sulit ditebak) |
+| `AUTH_SECRET` | Opsional: kunci penanda tangan sesi. Jika kosong memakai `ADMIN_PASSWORD` |
+
+Jika variabel belum diatur, halaman login menampilkan petunjuk dan tidak ada yang bisa masuk.
+Sesi berlaku 7 hari. Tombol 🌙/☀️ mengganti mode gelap/terang (mengikuti pengaturan sistem secara default).

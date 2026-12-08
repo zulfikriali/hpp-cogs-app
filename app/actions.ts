@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { query } from "@/lib/db";
+import { requireAuth } from "@/lib/session";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const num = (f: FormData, k: string) => {
@@ -12,6 +13,7 @@ const num = (f: FormData, k: string) => {
 
 // ---------- Bahan baku ----------
 export async function saveIngredient(f: FormData) {
+  await requireAuth();
   const id = num(f, "id");
   const name = str(f, "name");
   const unit = str(f, "unit");
@@ -39,6 +41,7 @@ export async function saveIngredient(f: FormData) {
 }
 
 export async function deleteIngredient(f: FormData) {
+  await requireAuth();
   try {
     await query("DELETE FROM ingredients WHERE id=$1", [num(f, "id")]);
   } catch {
@@ -50,6 +53,7 @@ export async function deleteIngredient(f: FormData) {
 
 // ---------- Produk ----------
 export async function createProduct(f: FormData) {
+  await requireAuth();
   const name = str(f, "name");
   if (!name) redirect("/products/new");
   const rows = await query<{ id: number }>(
@@ -61,6 +65,7 @@ export async function createProduct(f: FormData) {
 }
 
 export async function updateProduct(f: FormData) {
+  await requireAuth();
   const id = num(f, "id");
   const yieldQty = Math.max(num(f, "yield_qty"), 0.001);
   await query(
@@ -84,6 +89,7 @@ export async function updateProduct(f: FormData) {
 }
 
 export async function deleteProduct(f: FormData) {
+  await requireAuth();
   await query("DELETE FROM products WHERE id=$1", [num(f, "id")]);
   revalidatePath("/", "layout");
   redirect("/");
@@ -91,6 +97,7 @@ export async function deleteProduct(f: FormData) {
 
 // ---------- Resep ----------
 export async function addRecipeItem(f: FormData) {
+  await requireAuth();
   const pid = num(f, "product_id");
   const iid = num(f, "ingredient_id");
   const qty = num(f, "qty");
@@ -106,6 +113,7 @@ export async function addRecipeItem(f: FormData) {
 }
 
 export async function removeRecipeItem(f: FormData) {
+  await requireAuth();
   const pid = num(f, "product_id");
   await query("DELETE FROM recipe_items WHERE id=$1 AND product_id=$2", [
     num(f, "id"),
