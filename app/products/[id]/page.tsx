@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getProduct, getRecipe, listIngredients } from "@/lib/data";
 import { computeCogs, rupiah, rupiahDetail, num } from "@/lib/cogs";
 import { YIELD_UNITS } from "@/lib/units";
+import ConfirmButton from "@/components/ConfirmButton";
 import { updateProduct, deleteProduct, addRecipeItem, removeRecipeItem } from "../../actions";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                   <form action={removeRecipeItem} className="inline">
                     <input type="hidden" name="id" value={l.id} />
                     <input type="hidden" name="product_id" value={id} />
-                    <button className="danger">×</button>
+                    <ConfirmButton className="danger" ariaLabel={`Hapus ${l.name} dari resep`} message={`Hapus ${l.name} dari resep?`}>×</ConfirmButton>
                   </form>
                 </td>
               </tr>
@@ -101,7 +102,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         </form>
         <div className="btn-row">
           <button form="edit-product">Simpan</button>
-          <button form="delete-product" className="danger">Hapus produk</button>
+          <ConfirmButton form="delete-product" className="danger" message={`Hapus produk "${product.name}" beserta resepnya? Tindakan ini tidak bisa dibatalkan.`}>Hapus produk</ConfirmButton>
         </div>
       </div>
     </>

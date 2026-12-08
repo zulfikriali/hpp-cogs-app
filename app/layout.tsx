@@ -9,11 +9,12 @@ import ThemeToggle from "./ThemeToggle";
 
 const brandFont = Pacifico({ weight: "400", subsets: ["latin"], variable: "--font-brand", display: "swap" });
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#c2410c" };
 
 export const metadata: Metadata = {
   title: "SENDOK GARPU - Kalkulator HPP",
   description: "Hitung HPP / COGS dan harga jual cake",
+  appleWebApp: { capable: true, title: "Sendok Garpu", statusBarStyle: "default" },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
