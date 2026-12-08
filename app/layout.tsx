@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Pacifico } from "next/font/google";
@@ -8,6 +8,8 @@ import { logout } from "./login/actions";
 import ThemeToggle from "./ThemeToggle";
 
 const brandFont = Pacifico({ weight: "400", subsets: ["latin"], variable: "--font-brand", display: "swap" });
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export const metadata: Metadata = {
   title: "SENDOK GARPU - Kalkulator HPP",
@@ -33,12 +35,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Image src="/logo.png" alt="Logo Sendok Garpu Cake" width={40} height={40} priority />
                 <span>SENDOK GARPU</span>
               </Link>
-              <Link href="/">Produk</Link>
-              <Link href="/ingredients">Bahan Baku</Link>
-              <Link href="/kalkulator">Kalkulator Biaya</Link>
-              <Link href="/panduan">Panduan Pengguna</Link>
-              <ThemeToggle />
-              <form action={logout} className="inline"><button className="ghost">Keluar</button></form>
+              <div className="navlinks">
+                <Link href="/">Produk</Link>
+                <Link href="/ingredients">Bahan Baku</Link>
+                <Link href="/kalkulator">Kalkulator Biaya</Link>
+                <Link href="/panduan">Panduan Pengguna</Link>
+              </div>
+              <div className="nav-actions">
+                <ThemeToggle />
+                <form action={logout} className="inline"><button className="ghost">Keluar</button></form>
+              </div>
             </nav>
           </header>
         )}

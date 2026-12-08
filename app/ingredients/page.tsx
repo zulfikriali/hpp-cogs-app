@@ -42,7 +42,7 @@ export default async function Ingredients({
         <h2>Daftar Bahan Baku ({items.length})</h2>
         {items.length === 0 ? <p className="muted">Belum ada bahan.</p> : (
           <div className="scroll">
-          <table>
+          <table className="stack">
             <thead>
               <tr>
                 <th>Nama</th><th>Isi per kemasan</th><th>Satuan</th><th>Harga kemasan (Rp)</th>
@@ -55,20 +55,20 @@ export default async function Ingredients({
                 const units = UNITS.includes(i.unit) ? UNITS : [i.unit, ...UNITS];
                 return (
                   <tr key={i.id}>
-                    <td>
+                    <td data-label="Nama">
                       <form id={f} action={saveIngredient}><input type="hidden" name="id" value={i.id} /></form>
                       <form id={`del-${i.id}`} action={deleteIngredient}><input type="hidden" name="id" value={i.id} /></form>
                       <input form={f} name="name" defaultValue={i.name} required />
                     </td>
-                    <td><input form={f} name="pack_size" type="number" step="any" min="0.001" defaultValue={i.pack_size} required /></td>
-                    <td>
+                    <td data-label="Isi per kemasan"><input form={f} name="pack_size" type="number" step="any" min="0.001" defaultValue={i.pack_size} required /></td>
+                    <td data-label="Satuan">
                       <select form={f} name="unit" defaultValue={i.unit} required>
                         {units.map((u) => <option key={u} value={u}>{u}</option>)}
                       </select>
                     </td>
-                    <td><input form={f} name="pack_price" type="number" step="any" min="0" defaultValue={i.pack_price} required /></td>
-                    <td className="r pr">{rupiahDetail(unitCost(i))}/{i.unit}</td>
-                    <td className="actions">
+                    <td data-label="Harga kemasan (Rp)"><input form={f} name="pack_price" type="number" step="any" min="0" defaultValue={i.pack_price} required /></td>
+                    <td className="r pr" data-label="Harga / satuan">{rupiahDetail(unitCost(i))}/{i.unit}</td>
+                    <td className="actions" data-label="">
                       <button form={f} className="ghost">Simpan</button>
                       <button form={`del-${i.id}`} className="danger">Hapus</button>
                     </td>

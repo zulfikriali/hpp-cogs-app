@@ -66,7 +66,7 @@ function Labor() {
         <button type="button" className={mode === "salary" ? "on" : ""} onClick={() => setMode("salary")}>Hitung dari gaji bulanan</button>
       </div>
 
-      <div className="grid">
+      <div className="grid calc-grid">
         {mode === "rate" ? (
           <Field label="Tarif per jam" suffix="Rp" value={rate} onChange={setRate} hint="Pemilik yang mengerjakan sendiri: isi upah wajar, jangan 0." />
         ) : (
@@ -126,7 +126,7 @@ function Overhead() {
       <p className="muted">Hasilnya diisi ke kolom <b>Overhead / batch</b> di halaman produk. Kemasan jangan dimasukkan di sini.</p>
 
       <h3>1. Gas oven / kompor</h3>
-      <div className="grid">
+      <div className="grid calc-grid">
         <Field label="Harga 1 tabung gas" suffix="Rp" value={gasPrice} onChange={setGasPrice} />
         <Field label="Tabung habis dalam" suffix="jam" value={gasHours} onChange={setGasHours} hint="Lama pemakaian sampai 1 tabung habis." />
         <Field label="Oven/kompor menyala per batch" suffix="jam" value={ovenHours} onChange={setOvenHours} />
@@ -134,7 +134,7 @@ function Overhead() {
       <p className="formula muted">Gas per batch: {rupiah(gas)}</p>
 
       <h3>2. Listrik (mixer, oven listrik, dll)</h3>
-      <div className="grid">
+      <div className="grid calc-grid">
         <Field label="Daya alat" suffix="watt" value={watt} onChange={setWatt} />
         <Field label="Dipakai per batch" suffix="jam" value={elecHours} onChange={setElecHours} />
         <Field label="Tarif listrik per kWh" suffix="Rp" value={kwhRate} onChange={setKwhRate} />
@@ -145,13 +145,13 @@ function Overhead() {
       {rows.map((r) => (
         <div className="rowline" key={r.id}>
           <input value={r.name} onChange={(e) => setRow(r.id, { name: e.target.value })} aria-label="Nama biaya" />
-          <input type="number" inputMode="decimal" min="0" step="any" placeholder="Rp / bulan"
+          <input type="number" inputMode="decimal" min="0" step="any" placeholder="Rp per bulan"
             value={r.amount} onChange={(e) => setRow(r.id, { amount: e.target.value })} aria-label="Jumlah per bulan" />
           <button type="button" className="danger" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))} aria-label="Hapus baris">×</button>
         </div>
       ))}
       <button type="button" className="ghost" onClick={() => setRows((rs) => [...rs, { id: Date.now(), name: "", amount: "" }])}>+ Tambah biaya</button>
-      <div className="grid" style={{ marginTop: 12 }}>
+      <div className="grid calc-grid" style={{ marginTop: 12 }}>
         <Field label="Jumlah batch per bulan" value={batches} onChange={setBatches} />
         <Field label="Hasil per batch (opsional)" value={yieldQty} onChange={setYieldQty} hint="Untuk melihat biaya per porsi." />
       </div>
