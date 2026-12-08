@@ -46,7 +46,7 @@ export default async function Ingredients({
             <thead>
               <tr>
                 <th>Nama</th><th>Satuan</th><th>Isi per kemasan</th><th>Harga kemasan (Rp)</th>
-                <th className="r">Harga / satuan</th><th>Aksi</th>
+                <th className="r">Harga / satuan</th><th className="c">Aksi</th>
               </tr>
             </thead>
             <tbody>

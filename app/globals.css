@@ -80,3 +80,5 @@ header nav button { padding: 5px 12px; }
 header .brand img, .login .card img { background: #fdf8f4; }
 .brand-title { font-family: var(--font-brand), "Segoe Script", cursive; font-weight: 400; font-size: 30px;
   line-height: 1.2; margin: 4px 0 8px; color: var(--accent); }
+th.c, td.actions { text-align: center; }
+td.actions button:last-child { margin-right: 0; }
