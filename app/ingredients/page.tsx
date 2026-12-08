@@ -1,6 +1,7 @@
 import { listIngredients } from "@/lib/data";
 import { unitCost, rupiahDetail } from "@/lib/cogs";
 import { UNITS } from "@/lib/units";
+import ConfirmButton from "@/components/ConfirmButton";
 import { saveIngredient, deleteIngredient } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -70,7 +71,7 @@ export default async function Ingredients({
                     <td className="r pr" data-label="Harga / satuan">{rupiahDetail(unitCost(i))}/{i.unit}</td>
                     <td className="actions" data-label="">
                       <button form={f} className="ghost">Simpan</button>
-                      <button form={`del-${i.id}`} className="danger">Hapus</button>
+                      <ConfirmButton form={`del-${i.id}`} className="danger" message={`Hapus bahan "${i.name}"? Tindakan ini tidak bisa dibatalkan.`}>Hapus</ConfirmButton>
                     </td>
                   </tr>
                 );
