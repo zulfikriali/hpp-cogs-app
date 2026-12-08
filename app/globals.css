@@ -43,6 +43,8 @@ button.danger { background: var(--surface); color: var(--bad); border-color: var
 .muted { color: var(--muted); } .inline { display: inline; }
 .form-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr auto; gap: 8px; align-items: end; }
 @media (max-width: 700px) { .form-row { grid-template-columns: 1fr 1fr; } }
+.form-row.recipe-form { grid-template-columns: 3fr 1fr 1fr auto; }
+@media (max-width: 700px) { .form-row.recipe-form { grid-template-columns: 1fr 1fr; } .recipe-form .rf-ing { grid-column: 1 / -1; } }
 
 .scroll { overflow-x: auto; }
 .scroll table { min-width: 760px; }

@@ -89,8 +89,10 @@ export default function Panduan() {
           </tbody>
         </table></div>
         <div className="tip">
-          <b>Penting:</b> satuan hanya label, tidak ada konversi otomatis. Kalau bahan disimpan dalam <code>kg</code>,
-          jumlah di resep juga harus dalam kg (0,2 untuk 200 gr). Paling mudah: simpan bahan dalam gr atau ml.
+          <b>Satuan di resep boleh berbeda.</b> Bahan dicatat per <code>kg</code>, di resep cukup tulis <code>200</code> lalu pilih
+          satuan <code>gr</code>. Aplikasi mengubahnya otomatis, termasuk harganya. Konversi hanya antar satuan sejenis:
+          mg, gr, ons, kg (berat) dan ml, l, sdt, sdm, cup (volume: 1 sdt = 5 ml, 1 sdm = 15 ml, 1 cup = 240 ml).
+          Berat tidak bisa diubah ke butir, jadi bahan yang dihitung per butir (telur) catat saja dalam <code>pcs</code>.
         </div>
         <Top />
       </section>
