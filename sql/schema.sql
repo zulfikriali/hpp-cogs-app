@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS products (
   id             SERIAL PRIMARY KEY,
   name           TEXT NOT NULL,
   yield_qty      NUMERIC(14,3) NOT NULL DEFAULT 1 CHECK (yield_qty > 0), -- hasil per batch
-  yield_unit     TEXT NOT NULL DEFAULT 'porsi',
+  yield_unit     TEXT NOT NULL DEFAULT 'pcs',
   labor_cost     NUMERIC(14,2) NOT NULL DEFAULT 0,  -- tenaga kerja per batch
   overhead_cost  NUMERIC(14,2) NOT NULL DEFAULT 0,  -- gas/listrik/dll per batch
   packaging_cost NUMERIC(14,2) NOT NULL DEFAULT 0,  -- kemasan per unit hasil

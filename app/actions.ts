@@ -57,7 +57,7 @@ export async function createProduct(f: FormData) {
   const name = str(f, "name");
   if (!name) redirect("/products/new");
   const rows = await query<{ id: number }>(
-    "INSERT INTO products (name) VALUES ($1) RETURNING id",
+    "INSERT INTO products (name, yield_unit) VALUES ($1, 'pcs') RETURNING id",
     [name],
   );
   revalidatePath("/", "layout");
@@ -75,7 +75,7 @@ export async function updateProduct(f: FormData) {
     [
       str(f, "name") || "Tanpa nama",
       yieldQty,
-      str(f, "yield_unit") || "porsi",
+      str(f, "yield_unit") || "pcs",
       Math.max(num(f, "labor_cost"), 0),
       Math.max(num(f, "overhead_cost"), 0),
       Math.max(num(f, "packaging_cost"), 0),
