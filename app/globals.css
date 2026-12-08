@@ -105,3 +105,57 @@ html { scroll-behavior: smooth; }
 .guide code { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 13px; }
 .to-top { display: inline-block; margin-top: 6px; }
 .guide .scroll table { min-width: 0; }
+
+/* ---------- Header: grup tautan & aksi ---------- */
+.navlinks { display: flex; gap: 20px; align-items: center; }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.only-sm { display: none; }
+
+/* ---------- Tampilan HP (iPhone & sejenisnya) ---------- */
+@media (max-width: 700px) {
+  main { padding: 16px max(14px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+  header { padding-top: env(safe-area-inset-top); }
+  header nav { padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); gap: 8px 10px; flex-wrap: wrap; }
+  header .brand { order: 1; font-size: 15px; }
+  header .brand img { width: 34px; height: 34px; }
+  .nav-actions { order: 2; }
+  .navlinks { order: 3; width: 100%; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .navlinks::-webkit-scrollbar { display: none; }
+  .navlinks a { white-space: nowrap; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
+  .navlinks a:hover { text-decoration: none; }
+
+  h1 { font-size: 22px; }
+  .card { padding: 14px; }
+  /* 16px mencegah iOS zoom otomatis saat mengetuk kolom isian */
+  input, select { font-size: 16px; min-height: 44px; }
+  button, .btn { min-height: 44px; }
+  .row { margin-bottom: 12px; }
+
+  .form-row > button { grid-column: 1 / -1; }
+  .grid.end { align-items: end; }
+  .calc-grid { grid-template-columns: 1fr; gap: 10px; }
+  .stat b { font-size: 17px; }
+  .hide-sm { display: none; }
+  .only-sm { display: inline; }
+
+  /* Kalkulator: baris biaya bulanan */
+  .rowline { grid-template-columns: 1fr auto; }
+  .rowline > input:first-child { grid-column: 1 / -1; }
+  .login { margin-top: 4vh; }
+  .btn-row button { flex: 1; }
+
+  /* Tabel menjadi kartu per baris */
+  .scroll table.stack { min-width: 0; }
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; background: var(--surface); }
+  table.stack td { border: 0; padding: 6px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: right; white-space: normal; }
+  table.stack td.pr { padding-right: 0; }
+  table.stack td::before { content: attr(data-label); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; text-align: left; flex: 0 1 auto; max-width: 42%; }
+  table.stack td[data-label=""]::before { display: none; }
+  table.stack td.first { justify-content: flex-start; text-align: left; font-size: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  table.stack td input, table.stack td select { width: auto; flex: 1 1 0; min-width: 0; max-width: 58%; }
+  table.stack td.actions { display: flex; gap: 8px; padding-top: 10px; }
+  table.stack td.actions button { flex: 1; margin: 0; }
+  table.stack td.view .icon-btn { width: 100%; height: 44px; gap: 8px; font-weight: 600; flex-direction: row-reverse; }
+}

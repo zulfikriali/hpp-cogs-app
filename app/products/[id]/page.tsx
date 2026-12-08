@@ -34,13 +34,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <div className="card">
         <h2>Resep (per batch)</h2>
         <table>
-          <thead><tr><th>Bahan</th><th className="r">Jumlah</th><th className="r">Harga/satuan</th><th className="r">Biaya</th><th></th></tr></thead>
+          <thead><tr><th>Bahan</th><th className="r">Jumlah</th><th className="r hide-sm">Harga/satuan</th><th className="r">Biaya</th><th></th></tr></thead>
           <tbody>
             {lines.map((l) => (
               <tr key={l.id}>
                 <td>{l.name}</td>
                 <td className="r">{num(l.qty, 3)} {l.unit}</td>
-                <td className="r">{rupiahDetail(l.unit_cost)}</td>
+                <td className="r hide-sm">{rupiahDetail(l.unit_cost)}</td>
                 <td className="r">{rupiah(l.line_cost)}</td>
                 <td className="r">
                   <form action={removeRecipeItem} className="inline">
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <h2>Biaya lain &amp; harga jual</h2>
         <form id="edit-product" action={updateProduct}>
           <input type="hidden" name="id" value={id} />
-          <div className="grid">
+          <div className="grid end">
             <div><label>Nama</label><input name="name" defaultValue={product.name} required /></div>
             <div><label>Hasil per batch</label><input name="yield_qty" type="number" step="any" min="0.001" defaultValue={product.yield_qty} required /></div>
             <div><label>Satuan hasil</label>
