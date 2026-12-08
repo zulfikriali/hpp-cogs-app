@@ -83,3 +83,4 @@ header .brand img, .login .card img { background: #fdf8f4; }
 th.c, td.actions { text-align: center; }
 td.actions button:last-child { margin-right: 0; }
 th.pr, td.pr { padding-right: 28px; }
+.btn-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
