@@ -27,3 +27,6 @@ CREATE TABLE IF NOT EXISTS recipe_items (
   qty            NUMERIC(14,3) NOT NULL CHECK (qty > 0),
   UNIQUE (product_id, ingredient_id)
 );
+
+-- Satuan yang dipakai di resep (kosong = sama dengan satuan bahan)
+ALTER TABLE recipe_items ADD COLUMN IF NOT EXISTS unit TEXT;

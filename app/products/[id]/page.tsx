@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getProduct, getRecipe, listIngredients } from "@/lib/data";
-import { computeCogs, rupiah, rupiahDetail, num } from "@/lib/cogs";
+import { computeCogs, unitCost, rupiah, rupiahDetail, num } from "@/lib/cogs";
 import { YIELD_UNITS } from "@/lib/units";
+import RecipeAddForm from "@/components/RecipeAddForm";
 import ConfirmButton from "@/components/ConfirmButton";
 import { updateProduct, deleteProduct, addRecipeItem, removeRecipeItem } from "../../actions";
 
@@ -63,15 +64,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         {ingredients.length === 0 ? (
           <p className="muted">Tambah dulu di halaman <a href="/ingredients">Bahan Baku</a>.</p>
         ) : (
-          <form action={addRecipeItem} className="form-row" style={{ gridTemplateColumns: "3fr 1fr auto" }}>
-            <input type="hidden" name="product_id" value={id} />
-            <div><label>Bahan</label>
-              <select name="ingredient_id" required>
-                {ingredients.map((i) => <option key={i.id} value={i.id}>{i.name} ({i.unit})</option>)}
-              </select></div>
-            <div><label>Jumlah</label><input name="qty" type="number" step="any" min="0.001" required /></div>
-            <button>Tambah</button>
-          </form>
+          <RecipeAddForm
+            productId={id}
+            action={addRecipeItem}
+            ingredients={ingredients.map((i) => ({ id: i.id, name: i.name, unit: i.unit, unitCost: unitCost(i) }))}
+          />
         )}
       </div>
 

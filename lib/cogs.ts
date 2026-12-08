@@ -22,10 +22,11 @@ export type RecipeLine = {
   id: number;
   ingredient_id: number;
   name: string;
-  unit: string;
+  unit: string; // satuan yang dipakai di resep
+  base_unit: string; // satuan bahan (dasar harga)
   qty: number;
-  unit_cost: number; // harga per 1 unit bahan
-  line_cost: number; // qty * unit_cost
+  unit_cost: number; // harga per 1 satuan resep
+  line_cost: number; // qty * unit_cost (sudah dikonversi)
 };
 
 export function unitCost(i: Pick<Ingredient, "pack_size" | "pack_price">) {

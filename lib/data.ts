@@ -1,4 +1,5 @@
 import { query } from "./db";
+import { convertFactor } from "./units";
 import { unitCost, type Ingredient, type Product, type RecipeLine } from "./cogs";
 
 const n = (v: unknown) => Number(v);
@@ -43,12 +44,22 @@ export async function getProduct(id: number) {
 }
 
 function toLine(r: Record<string, unknown>): RecipeLine {
-  const uc = unitCost({ pack_size: n(r.pack_size), pack_price: n(r.pack_price) });
+  const baseUnit = String(r.unit);
+  // Satuan resep; bila kosong atau tidak cocok dengan satuan bahan, pakai satuan bahan.
+  let unit = r.recipe_unit ? String(r.recipe_unit) : baseUnit;
+  let factor = convertFactor(unit, baseUnit);
+  if (factor === null) {
+    unit = baseUnit;
+    factor = 1;
+  }
+  const costPerBase = unitCost({ pack_size: n(r.pack_size), pack_price: n(r.pack_price) });
+  const uc = costPerBase * factor; // harga per 1 satuan resep
   return {
     id: n(r.id),
     ingredient_id: n(r.ingredient_id),
     name: String(r.name),
-    unit: String(r.unit),
+    unit,
+    base_unit: baseUnit,
     qty: n(r.qty),
     unit_cost: uc,
     line_cost: uc * n(r.qty),
@@ -56,7 +67,7 @@ function toLine(r: Record<string, unknown>): RecipeLine {
 }
 
 const LINE_SQL = `
-  SELECT ri.id, ri.product_id, ri.ingredient_id, ri.qty,
+  SELECT ri.id, ri.product_id, ri.ingredient_id, ri.qty, ri.unit AS recipe_unit,
          i.name, i.unit, i.pack_size, i.pack_price
   FROM recipe_items ri JOIN ingredients i ON i.id = ri.ingredient_id`;
 
