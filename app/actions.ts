@@ -104,8 +104,8 @@ export async function addRecipeItem(f: FormData) {
   const qty = num(f, "qty");
   const unit = String(f.get("unit") ?? "").trim();
   if (iid && qty > 0) {
+    // Satuan resep hanya boleh yang bisa dikonversi ke satuan bahan; satu query saja.
     const ing = await query<{ unit: string }>("SELECT unit FROM ingredients WHERE id=$1", [iid]);
-    // Satuan resep hanya boleh yang bisa dikonversi ke satuan bahan.
     const ok = ing[0] && unit && unit !== ing[0].unit && convertFactor(unit, ing[0].unit) !== null;
     await query(
       `INSERT INTO recipe_items (product_id, ingredient_id, qty, unit) VALUES ($1,$2,$3,$4)

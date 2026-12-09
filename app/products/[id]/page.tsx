@@ -3,6 +3,7 @@ import { getProduct, getRecipe, listIngredients } from "@/lib/data";
 import { computeCogs, unitCost, rupiah, rupiahDetail, num } from "@/lib/cogs";
 import { YIELD_UNITS } from "@/lib/units";
 import RecipeAddForm from "@/components/RecipeAddForm";
+import SubmitButton from "@/components/SubmitButton";
 import ConfirmButton from "@/components/ConfirmButton";
 import { updateProduct, deleteProduct, addRecipeItem, removeRecipeItem } from "../../actions";
 
@@ -11,9 +12,9 @@ export const dynamic = "force-dynamic";
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
-  const product = await getProduct(id);
+  // Tiga query berjalan bersamaan (satu putaran ke database, bukan tiga).
+  const [product, lines, ingredients] = await Promise.all([getProduct(id), getRecipe(id), listIngredients()]);
   if (!product) notFound();
-  const [lines, ingredients] = await Promise.all([getRecipe(id), listIngredients()]);
   const c = computeCogs(product, lines);
 
   return (
@@ -93,14 +94,15 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </div>
           <p className="muted">Harga jual boleh dikosongkan (0): lihat <b>Harga jual saran</b> di atas. Isi hanya untuk membandingkan dengan harga yang sudah Anda pakai.</p>
           <p className="muted">HPP/unit = (bahan + tenaga kerja + overhead) ÷ hasil per batch + kemasan. Bingung mengisi tenaga kerja dan overhead? Pakai <a href="/kalkulator">Kalkulator Biaya</a> atau baca <a href="/panduan">Panduan Pengguna</a>.</p>
+
+          <div className="btn-row">
+            <SubmitButton>Simpan</SubmitButton>
+            <ConfirmButton form="delete-product" className="danger" message={`Hapus produk "${product.name}" beserta resepnya? Tindakan ini tidak bisa dibatalkan.`}>Hapus produk</ConfirmButton>
+          </div>
         </form>
         <form id="delete-product" action={deleteProduct}>
           <input type="hidden" name="id" value={id} />
         </form>
-        <div className="btn-row">
-          <button form="edit-product">Simpan</button>
-          <ConfirmButton form="delete-product" className="danger" message={`Hapus produk "${product.name}" beserta resepnya? Tindakan ini tidak bisa dibatalkan.`}>Hapus produk</ConfirmButton>
-        </div>
       </div>
     </>
   );

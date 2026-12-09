@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import { listIngredients } from "@/lib/data";
 import { unitCost, rupiahDetail } from "@/lib/cogs";
 import { UNITS } from "@/lib/units";
@@ -34,7 +35,7 @@ export default async function Ingredients({
               {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
             </select></div>
           <div><label>Harga kemasan (Rp)</label><input name="pack_price" type="number" step="any" min="0" required /></div>
-          <button>Tambah</button>
+          <SubmitButton>Tambah</SubmitButton>
         </form>
         <p className="muted">Contoh: tepung 1 kg = isi 1000 gram, harga Rp14.000 → Rp14/gram.</p>
       </div>
