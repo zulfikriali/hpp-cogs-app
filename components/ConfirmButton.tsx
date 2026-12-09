@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 // Tombol submit dengan kotak konfirmasi: tanda tanya, lalu pilihan ✕ (batal) atau ✓ (ya).
 export default function ConfirmButton({
@@ -38,7 +39,7 @@ export default function ConfirmButton({
       >
         {children}
       </button>
-      {open && (
+      {open && createPortal(
         <div className="confirm-back" onClick={() => setOpen(false)}>
           <div className="confirm" role="alertdialog" aria-modal="true" aria-label={message} onClick={(e) => e.stopPropagation()}>
             <div className="confirm-ic" aria-hidden="true">?</div>
@@ -48,7 +49,8 @@ export default function ConfirmButton({
               <button type="button" className="confirm-yes" aria-label="Ya, lanjutkan" title="Ya" onClick={yes}>✓</button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
