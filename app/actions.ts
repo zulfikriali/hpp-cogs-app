@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { query } from "@/lib/db";
 import { requireAuth } from "@/lib/session";
 import { convertFactor } from "@/lib/units";
+import { computeCogs } from "@/lib/cogs";
+import { getProduct, getRecipe } from "@/lib/data";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const num = (f: FormData, k: string) => {
@@ -126,4 +128,63 @@ export async function removeRecipeItem(f: FormData) {
   ]);
   revalidatePath("/", "layout");
   redirect(`/products/${pid}?ok=recipe-removed`);
+}
+
+// ---------- Penjualan ----------
+export async function createSale(f: FormData) {
+  await requireAuth();
+  const date = str(f, "sold_at");
+  const note = str(f, "note");
+  const ids = f.getAll("product_id").map(Number);
+  const qtys = f.getAll("qty").map((v) => Number(String(v).replace(",", ".")));
+  const prices = f.getAll("price").map((v) => Number(String(v).replace(",", ".")));
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) redirect("/penjualan/baru?error=invalid");
+
+  // HPP dihitung di server dari data saat ini, lalu dikunci pada transaksi.
+  const items: { pid: number; name: string; unit: string; qty: number; price: number; hpp: number }[] = [];
+  for (let i = 0; i < ids.length; i++) {
+    const qty = qtys[i];
+    const price = prices[i];
+    if (!ids[i] || !(qty > 0) || !Number.isFinite(price) || price < 0) continue;
+    const p = await getProduct(ids[i]);
+    if (!p) continue;
+    const hpp = computeCogs(p, await getRecipe(p.id)).hpp;
+    items.push({ pid: p.id, name: p.name, unit: p.yield_unit, qty, price, hpp });
+  }
+  if (items.length === 0) redirect("/penjualan/baru?error=invalid");
+
+  // Satu pernyataan SQL: nota dan seluruh itemnya tersimpan bersama atau tidak sama sekali.
+  const rows = await query<{ sale_id: number }>(
+    `WITH s AS (
+       INSERT INTO sales (sold_at, seq, note)
+       VALUES ($1::date, (SELECT COALESCE(MAX(seq), 0) + 1 FROM sales WHERE sold_at = $1::date), $2)
+       RETURNING id
+     )
+     INSERT INTO sale_items (sale_id, product_id, product_name, unit, qty, price, hpp)
+     SELECT s.id, x.pid, x.name, x.unit, x.qty, x.price, x.hpp
+     FROM s, unnest($3::int[], $4::text[], $5::text[], $6::numeric[], $7::numeric[], $8::numeric[])
+          AS x(pid, name, unit, qty, price, hpp)
+     RETURNING sale_id`,
+    [
+      date,
+      note,
+      items.map((i) => i.pid),
+      items.map((i) => i.name),
+      items.map((i) => i.unit),
+      items.map((i) => i.qty),
+      items.map((i) => i.price),
+      items.map((i) => i.hpp),
+    ],
+  );
+  const saleId = rows[0].sale_id;
+  revalidatePath("/", "layout");
+  redirect(`/penjualan/${saleId}?ok=created`);
+}
+
+export async function deleteSale(f: FormData) {
+  await requireAuth();
+  await query("DELETE FROM sales WHERE id=$1", [num(f, "id")]);
+  revalidatePath("/", "layout");
+  redirect("/penjualan?ok=deleted");
 }
