@@ -4,13 +4,21 @@ import { computeCogs, unitCost, rupiah, rupiahDetail, num } from "@/lib/cogs";
 import { YIELD_UNITS } from "@/lib/units";
 import RecipeAddForm from "@/components/RecipeAddForm";
 import SubmitButton from "@/components/SubmitButton";
+import Toast from "@/components/Toast";
 import ConfirmButton from "@/components/ConfirmButton";
 import { updateProduct, deleteProduct, addRecipeItem, removeRecipeItem } from "../../actions";
 
 export const dynamic = "force-dynamic";
 
-export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+const OK: Record<string, string> = {
+  "recipe-added": "Bahan baku berhasil ditambahkan ke resep",
+  "recipe-removed": "Bahan berhasil dihapus dari resep",
+  saved: "Simpan sukses",
+};
+
+export default async function ProductPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
   const id = Number((await params).id);
+  const { ok } = await searchParams;
   if (!Number.isInteger(id)) notFound();
   // Tiga query berjalan bersamaan (satu putaran ke database, bukan tiga).
   const [product, lines, ingredients] = await Promise.all([getProduct(id), getRecipe(id), listIngredients()]);
@@ -19,6 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
+      {ok && OK[ok] && <Toast key={Date.now()} message={OK[ok]} />}
       <h1>{product.name}</h1>
 
       <div className="stats">
@@ -49,7 +58,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                   <form action={removeRecipeItem} className="inline">
                     <input type="hidden" name="id" value={l.id} />
                     <input type="hidden" name="product_id" value={id} />
-                    <ConfirmButton className="danger" ariaLabel={`Hapus ${l.name} dari resep`} message={`Hapus ${l.name} dari resep?`}>×</ConfirmButton>
+                    <ConfirmButton className="danger" ariaLabel={`Hapus ${l.name} dari resep`} message={`Apakah yakin menghapus ${l.name} dari resep?`}>×</ConfirmButton>
                   </form>
                 </td>
               </tr>
@@ -97,7 +106,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
           <div className="btn-row">
             <SubmitButton>Simpan</SubmitButton>
-            <ConfirmButton form="delete-product" className="danger" message={`Hapus produk "${product.name}" beserta resepnya? Tindakan ini tidak bisa dibatalkan.`}>Hapus produk</ConfirmButton>
+            <ConfirmButton form="delete-product" className="danger" message={`Apakah yakin menghapus produk "${product.name}" beserta resepnya?`}>Hapus produk</ConfirmButton>
           </div>
         </form>
         <form id="delete-product" action={deleteProduct}>
