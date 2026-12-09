@@ -38,7 +38,7 @@ export async function saveIngredient(f: FormData) {
     redirect("/ingredients?error=duplicate");
   }
   revalidatePath("/", "layout");
-  redirect("/ingredients");
+  redirect(id ? "/ingredients?ok=saved" : "/ingredients?ok=added");
 }
 
 export async function deleteIngredient(f: FormData) {
@@ -49,7 +49,7 @@ export async function deleteIngredient(f: FormData) {
     redirect("/ingredients?error=used");
   }
   revalidatePath("/", "layout");
-  redirect("/ingredients");
+  redirect("/ingredients?ok=deleted");
 }
 
 // ---------- Produk ----------
@@ -86,7 +86,7 @@ export async function updateProduct(f: FormData) {
     ],
   );
   revalidatePath("/", "layout");
-  redirect(`/products/${id}`);
+  redirect(`/products/${id}?ok=saved`);
 }
 
 export async function deleteProduct(f: FormData) {
@@ -114,7 +114,7 @@ export async function addRecipeItem(f: FormData) {
     );
   }
   revalidatePath("/", "layout");
-  redirect(`/products/${pid}`);
+  redirect(`/products/${pid}?ok=${iid && qty > 0 ? "recipe-added" : "none"}`);
 }
 
 export async function removeRecipeItem(f: FormData) {
@@ -125,5 +125,5 @@ export async function removeRecipeItem(f: FormData) {
     pid,
   ]);
   revalidatePath("/", "layout");
-  redirect(`/products/${pid}`);
+  redirect(`/products/${pid}?ok=recipe-removed`);
 }

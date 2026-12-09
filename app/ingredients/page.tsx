@@ -2,6 +2,7 @@ import SubmitButton from "@/components/SubmitButton";
 import { listIngredients } from "@/lib/data";
 import { unitCost, rupiahDetail } from "@/lib/cogs";
 import { UNITS } from "@/lib/units";
+import Toast from "@/components/Toast";
 import ConfirmButton from "@/components/ConfirmButton";
 import { saveIngredient, deleteIngredient } from "../actions";
 
@@ -13,15 +14,22 @@ const ERRORS: Record<string, string> = {
   used: "Bahan masih dipakai di resep, hapus dari resep dulu.",
 };
 
+const OK: Record<string, string> = {
+  added: "Bahan baku berhasil ditambahkan",
+  saved: "Simpan sukses",
+  deleted: "Bahan baku berhasil dihapus",
+};
+
 export default async function Ingredients({
   searchParams,
-}: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams;
+}: { searchParams: Promise<{ error?: string; ok?: string }> }) {
+  const { error, ok } = await searchParams;
   const items = await listIngredients();
 
   return (
     <>
       <h1>Bahan Baku</h1>
+      {ok && OK[ok] && <Toast key={Date.now()} message={OK[ok]} />}
       {error && <div className="err">{ERRORS[error] ?? "Terjadi kesalahan."}</div>}
 
       <div className="card">
@@ -72,7 +80,7 @@ export default async function Ingredients({
                     <td className="r pr" data-label="Harga / satuan">{rupiahDetail(unitCost(i))}/{i.unit}</td>
                     <td className="actions" data-label="">
                       <button form={f} className="ghost">Simpan</button>
-                      <ConfirmButton form={`del-${i.id}`} className="danger" message={`Hapus bahan "${i.name}"? Tindakan ini tidak bisa dibatalkan.`}>Hapus</ConfirmButton>
+                      <ConfirmButton form={`del-${i.id}`} className="danger" message={`Apakah yakin menghapus bahan baku "${i.name}"?`}>Hapus</ConfirmButton>
                     </td>
                   </tr>
                 );
