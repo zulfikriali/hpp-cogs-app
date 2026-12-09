@@ -44,7 +44,7 @@ export default function Nota({ sale }: { sale: Sale }) {
 
       <div className="nota-total"><span>TOTAL</span><b>{rupiah(sale.total)}</b></div>
 
-      <div className="nota-foot">Terima kasih sudah memesan</div>
+      <div className="nota-foot">Terima Kasih</div>
     </div>
   );
 }
