@@ -38,7 +38,6 @@ export default function Nota({ sale }: { sale: Sale }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.png" alt="" width={64} height={64} />
         <div className="nota-brand">Sendok Garpu Cake</div>
-        <div className="nota-wa"><WhatsAppIcon /><span>{NOTA_WA}</span></div>
       </div>
 
       <div className="nota-meta">
@@ -64,6 +63,7 @@ export default function Nota({ sale }: { sale: Sale }) {
 
       <div className="nota-foot">
         <div>Terima Kasih</div>
+        <div className="nota-social"><WhatsAppIcon /><span>{NOTA_WA}</span></div>
         <div className="nota-social"><InstagramIcon /><span>sendokgarbu.kitchen</span></div>
         <div className="nota-social"><TikTokIcon /><span>sendokgarpu604</span></div>
       </div>
