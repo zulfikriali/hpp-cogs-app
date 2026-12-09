@@ -60,6 +60,7 @@ export default function Nota({ sale }: { sale: Sale }) {
       {sale.note && <div className="nota-note">Catatan: {sale.note}</div>}
 
       <div className="nota-total"><span>TOTAL</span><b>{rupiah(sale.total)}</b></div>
+      <div className="nota-pay"><span>BAYAR</span><b>{rupiah(sale.total)}</b></div>
 
       <div className="nota-foot">
         <div>Terima Kasih</div>
