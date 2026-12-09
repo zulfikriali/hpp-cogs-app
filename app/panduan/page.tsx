@@ -9,6 +9,7 @@ const TOC = [
   ["hpp", "HPP per unit"],
   ["margin", "Margin, markup, dan harga jual saran"],
   ["target-margin", "Cara menentukan target margin"],
+  ["penjualan", "Mencatat penjualan dan nota"],
   ["tanya-jawab", "Tanya-jawab singkat"],
 ] as const;
 
@@ -199,8 +200,28 @@ export default function Panduan() {
         <Top />
       </section>
 
+      <section className="card" id="penjualan">
+        <h2>9. Mencatat penjualan dan nota</h2>
+        <p>Menu <b>Penjualan</b> dipakai setelah cake diserahkan dan dibayar lunas. Tujuannya melihat untung yang sebenarnya, bukan hanya perkiraan.</p>
+        <ol>
+          <li>Buka <b>Penjualan → Catat Penjualan</b>. Pilih produk, isi jumlah, dan cek <b>harga jual sebenarnya</b> (awalnya terisi harga jual atau harga saran, boleh diubah, misalnya karena ada tambahan hiasan).</li>
+          <li>Tekan <b>Simpan &amp; buat nota</b>. Nota muncul dengan nomor otomatis dan cap LUNAS.</li>
+          <li>Tekan <b>Bagikan ke WhatsApp</b> (memakai menu bagi HP) atau <b>Simpan gambar</b> untuk menyimpannya ke galeri.</li>
+        </ol>
+        <div className="tip">
+          <b>HPP dikunci saat dicatat.</b> Kalau harga bahan naik dan HPP produk berubah nanti, penjualan yang lama tidak ikut berubah.
+          Laporan bulan lalu tetap sesuai kondisi saat itu.
+        </div>
+        <ul>
+          <li>Nota tidak menampilkan HPP dan laba, jadi aman dikirim ke pelanggan.</li>
+          <li>Nota tidak bisa diedit. Kalau ada yang salah, hapus nota lalu catat ulang.</li>
+          <li>Halaman <b>Penjualan</b> menampilkan omzet, HPP, laba, margin aktual, rekap per produk (dibandingkan target margin), dan perbandingan antar bulan.</li>
+        </ul>
+        <Top />
+      </section>
+
       <section className="card" id="tanya-jawab">
-        <h2>9. Tanya-jawab singkat</h2>
+        <h2>10. Tanya-jawab singkat</h2>
         <h3>Kenapa Harga jual boleh kosong?</h3>
         <p>Tujuan aplikasi ini mencari harga terbaik, dan itu dijawab oleh <b>Harga jual saran</b>. Kolom Harga jual hanya untuk membandingkan dengan harga yang sudah Anda pakai. Kalau kosong (0), Laba dan Margin ditampilkan &quot;-&quot;.</p>
         <h3>Saya jual cake utuh, bukan potongan. Apa yang diisi?</h3>

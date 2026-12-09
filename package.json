@@ -9,6 +9,7 @@
     "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
+    "html-to-image": "^1.11.13",
     "next": "^16.5.0",
     "pg": "^8.13.0",
     "react": "^19.3.1",

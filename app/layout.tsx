@@ -39,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <div className="navlinks">
                 <Link href="/">Produk</Link>
                 <Link href="/ingredients">Bahan Baku</Link>
+                <Link href="/penjualan">Penjualan</Link>
                 <Link href="/kalkulator">Kalkulator Biaya</Link>
                 <Link href="/panduan">Panduan Pengguna</Link>
               </div>
