@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { authConfigured } from "@/lib/auth";
@@ -28,7 +29,7 @@ export default async function LoginPage({
         <form action={login}>
           <div><label>Username</label><input name="username" autoComplete="username" required autoFocus /></div>
           <div><label>Password</label><input name="password" type="password" autoComplete="current-password" required /></div>
-          <button>Masuk</button>
+          <SubmitButton pending="Masuk...">Masuk</SubmitButton>
         </form>
       </div>
     </div>

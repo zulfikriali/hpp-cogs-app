@@ -1,4 +1,5 @@
 "use client";
+import SubmitButton from "./SubmitButton";
 
 import { useState } from "react";
 import { compatibleUnits, convertFactor } from "@/lib/units";
@@ -58,7 +59,7 @@ export default function RecipeAddForm({
           ))}
         </select>
       </div>
-      <button>Tambah</button>
+      <SubmitButton>Tambah</SubmitButton>
       {cost > 0 && (
         <p className="muted" style={{ gridColumn: "1 / -1", margin: 0 }}>
           Perkiraan biaya: <b>Rp {Math.round(cost).toLocaleString("id-ID")}</b>

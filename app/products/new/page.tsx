@@ -1,3 +1,4 @@
+import SubmitButton from "@/components/SubmitButton";
 import { createProduct } from "../../actions";
 
 export default function NewProduct() {
@@ -7,7 +8,7 @@ export default function NewProduct() {
       <div className="card">
         <form action={createProduct} className="grid">
           <div><label>Nama Produk</label><input name="name" required autoFocus /></div>
-          <div style={{ alignSelf: "end" }}><button>Buat Produk</button></div>
+          <div style={{ alignSelf: "end" }}><SubmitButton pending="Membuat...">Buat Produk</SubmitButton></div>
         </form>
       </div>
     </>
