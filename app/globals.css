@@ -218,8 +218,8 @@ button.confirm-yes { background: var(--good); color: var(--card); border-color: 
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .nota-head { text-align: center; margin-bottom: 14px; }
 .nota-head img { border-radius: 50%; }
-.nota-brand { font-family: var(--font-brand), cursive; font-size: 28px; color: #c2410c; line-height: 1.1; margin-top: 4px; }
-.nota-sub { margin-top: 8px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #7a6a5c; }
+.nota-brand { font-family: var(--font-brand), cursive; font-size: 27px; color: #c2410c; line-height: 1.1; margin-top: 4px; }
+.nota-wa { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; color: #5b4d41; font-size: 13px; }
 .nota-meta { display: grid; gap: 2px; padding: 10px 0; border-top: 1px dashed #cdbfb0; border-bottom: 1px dashed #cdbfb0; }
 .nota-meta div, .ni-line, .nota-total { display: flex; justify-content: space-between; gap: 12px; }
 .nota-meta span { color: #7a6a5c; }
@@ -227,6 +227,4 @@ button.confirm-yes { background: var(--good); color: var(--card); border-color: 
 .ni-name { font-weight: 600; } .ni-line { color: #5b4d41; }
 .nota-note { font-size: 12.5px; color: #5b4d41; padding: 0 0 10px; }
 .nota-total { border-top: 1px dashed #cdbfb0; padding-top: 10px; font-size: 18px; }
-.nota-paid { margin: 14px auto 6px; width: max-content; padding: 4px 18px; border: 3px solid #15803d; color: #15803d; font-weight: 800; letter-spacing: .2em; border-radius: 8px; transform: rotate(-6deg); }
 .nota-foot { text-align: center; color: #7a6a5c; font-size: 12.5px; margin-top: 14px; }
-.nota-contact { margin-top: 2px; }

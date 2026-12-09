@@ -29,7 +29,7 @@ export default async function SalePage({
       </div>
 
       <div className="nota-page">
-        <Nota sale={sale} contact={process.env.NOTA_CONTACT} />
+        <Nota sale={sale} />
         <div className="nota-side">
           <NotaShare filename={`nota-${no}.png`} />
           <p className="muted small">

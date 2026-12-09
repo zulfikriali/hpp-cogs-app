@@ -37,7 +37,6 @@ Production dan Preview), lalu **Redeploy**:
 | --- | --- |
 | `ADMIN_USERNAME` | Username admin (wajib) |
 | `ADMIN_PASSWORD` | Password admin (wajib; gunakan yang panjang dan sulit ditebak) |
-| `NOTA_CONTACT` | Opsional: teks kontak di bagian bawah nota (mis. nomor WhatsApp) |
 | `AUTH_SECRET` | Opsional: kunci penanda tangan sesi. Jika kosong memakai `ADMIN_PASSWORD` |
 
 Jika variabel belum diatur, halaman login menampilkan petunjuk dan tidak ada yang bisa masuk.

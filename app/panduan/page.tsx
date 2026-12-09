@@ -205,7 +205,7 @@ export default function Panduan() {
         <p>Menu <b>Penjualan</b> dipakai setelah cake diserahkan dan dibayar lunas. Tujuannya melihat untung yang sebenarnya, bukan hanya perkiraan.</p>
         <ol>
           <li>Buka <b>Penjualan → Catat Penjualan</b>. Pilih produk, isi jumlah, dan cek <b>harga jual sebenarnya</b> (awalnya terisi harga jual atau harga saran, boleh diubah, misalnya karena ada tambahan hiasan).</li>
-          <li>Tekan <b>Simpan &amp; buat nota</b>. Nota muncul dengan nomor otomatis dan cap LUNAS.</li>
+          <li>Tekan <b>Simpan &amp; buat nota</b>. Nota muncul dengan nomor otomatis, tanggal, dan jam saat tombol itu ditekan.</li>
           <li>Tekan <b>Bagikan ke WhatsApp</b> (memakai menu bagi HP) atau <b>Simpan gambar</b> untuk menyimpannya ke galeri.</li>
         </ol>
         <div className="tip">

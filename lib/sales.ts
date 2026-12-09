@@ -14,6 +14,7 @@ export type Sale = {
   id: number;
   sold_at: string; // YYYY-MM-DD
   seq: number;
+  time: string; // HH.MM (WIB), saat tombol simpan diklik
   note: string;
   items: SaleItem[];
   total: number;
@@ -44,6 +45,7 @@ function build(rows: Record<string, unknown>[]): Sale[] {
         id,
         sold_at: String(r.sold_at),
         seq: n(r.seq),
+        time: String(r.sold_time ?? ""),
         note: String(r.note ?? ""),
         items: [],
         total: 0,
@@ -73,6 +75,7 @@ function build(rows: Record<string, unknown>[]): Sale[] {
 
 const SELECT = `
   SELECT s.id, ${DATE_SQL} AS sold_at, s.seq, s.note,
+         to_char(s.created_at AT TIME ZONE 'Asia/Jakarta', 'HH24.MI') AS sold_time,
          i.id AS item_id, i.product_id, i.product_name, i.unit, i.qty, i.price, i.hpp
   FROM sales s LEFT JOIN sale_items i ON i.sale_id = s.id`;
 
